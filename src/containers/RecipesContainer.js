@@ -1,32 +1,31 @@
-'use client';
+'use client'
 
-import { useState, useEffect } from 'react';
-import RecipesGrid from '@/components/RecipesGrid';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import { getRecipes } from '@/lib/recipeApi';
+import { useState, useEffect } from 'react'
+import RecipesGrid from '@/components/RecipesGrid'
+import Navbar from '@/components/Navbar'
+import Footer from '@/components/Footer'
+import { getRecipes } from '@/lib/recipeApi'
 
 export default function RecipesContainer() {
-  const [recipes, setRecipes] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [recipes, setRecipes] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
 
   useEffect(() => {
-    const fetchRecipes = async () => {
+    const handleGetRecipes = async () => {
       try {
-        setLoading(true);
-        const data = await getRecipes();
-        setRecipes(data);
-        setError(null);
+        setLoading(true)
+        const data = await getRecipes()
+        setRecipes(data)
+        setError(null)
       } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    };
+        setError(err.message)
+      } 
+        setLoading(false)
+    }
 
-    fetchRecipes();
-  }, []);
+    handleGetRecipes()
+  }, [])
   
   return (
     <div>

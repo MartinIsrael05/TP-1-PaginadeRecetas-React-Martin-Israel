@@ -1,4 +1,4 @@
-import RecipeCard from './RecipeCard';
+import RecipeCard from './RecipeCard'
 
 export default function RecipesGrid({ recipes, title }) {
   return (
